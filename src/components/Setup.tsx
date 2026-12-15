@@ -20,6 +20,7 @@ interface SetupProps {
   /** Finished games saved on this device. */
   gamesPlayed: number;
   onShowHistory: () => void;
+  onShowRules: () => void;
   /** Games put on hold, newest first. */
   paused: PausedGame[];
   onResume: (id: string) => void;
@@ -32,6 +33,7 @@ export default function Setup({
   onStart,
   gamesPlayed,
   onShowHistory,
+  onShowRules,
   paused,
   onResume,
   onDiscardPaused,
@@ -205,6 +207,14 @@ export default function Setup({
           Historial · {gamesPlayed} {gamesPlayed === 1 ? 'partida' : 'partidas'}
         </button>
       )}
+
+      <button
+        type="button"
+        onClick={onShowRules}
+        className="mt-3 h-12 w-full rounded-xl border border-card/30 text-base font-semibold"
+      >
+        Reglas del juego
+      </button>
 
       <div className="mt-6 pb-4">
         <InstallHint />

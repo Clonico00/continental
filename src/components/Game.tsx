@@ -6,6 +6,7 @@ import TurnScreen from '@/components/TurnScreen';
 import CountScreen from '@/components/CountScreen';
 import Board from '@/components/Board';
 import History from '@/components/History';
+import Rules from '@/components/Rules';
 import {
   backToTurns,
   goToCount,
@@ -33,6 +34,7 @@ export default function Game() {
   const [game, setGame] = useState<GameState | null>(() => loadGame());
   const [showBoard, setShowBoard] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [showRules, setShowRules] = useState(false);
   const [paused, setPaused] = useState<PausedGame[]>(() => loadPaused());
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
 
@@ -69,6 +71,7 @@ export default function Game() {
   };
 
   const openHistory = () => setShowHistory(true);
+  const openRules = () => setShowRules(true);
 
   let screen: ReactNode;
   if (!game) {
@@ -77,6 +80,7 @@ export default function Game() {
         onStart={(names, seconds) => setGame(newGame(names, seconds))}
         gamesPlayed={history.length}
         onShowHistory={openHistory}
+        onShowRules={openRules}
         paused={paused}
         onResume={(id) => {
           const p = paused.find((x) => x.id === id);
@@ -116,6 +120,7 @@ export default function Game() {
           onCount={() => setGame(goToCount(game))}
           onShowBoard={() => setShowBoard(true)}
           onToggleSound={() => setGame({ ...game, sound: !game.sound })}
+          onShowRules={openRules}
           onNewGame={restart}
           onSaveExit={() => {
             updatePaused(addPaused(paused, game));
@@ -130,6 +135,7 @@ export default function Game() {
   return (
     <>
       {screen}
+      {showRules && <Rules onClose={() => setShowRules(false)} />}
       {showHistory && (
         <History
           history={history}

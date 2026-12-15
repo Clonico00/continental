@@ -22,6 +22,7 @@ interface TurnScreenProps {
   onShowBoard: () => void;
   onToggleSound: () => void;
   onNewGame: () => void;
+  onShowRules: () => void;
   /** Put the game on hold to continue it later, then go back to the start. */
   onSaveExit: () => void;
 }
@@ -39,6 +40,7 @@ export default function TurnScreen({
   onShowBoard,
   onToggleSound,
   onNewGame,
+  onShowRules,
   onSaveExit,
 }: TurnScreenProps) {
   const round = ROUNDS[game.roundIndex];
@@ -205,6 +207,13 @@ export default function TurnScreen({
           className="mt-3 h-12 w-full rounded-xl bg-black/30 text-base font-semibold text-gold"
         >
           Alguien cerró la ronda · Contar puntos
+        </button>
+        <button
+          type="button"
+          onClick={onShowRules}
+          className="mt-1 h-10 w-full text-sm text-card/70 underline"
+        >
+          Ver reglas
         </button>
       </div>
 
