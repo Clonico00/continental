@@ -18,6 +18,7 @@ type BoardProps =
       onNextRound: () => void;
       onEditRound: () => void;
       onNewGame: () => void;
+      onShowHistory: () => void;
     };
 
 function ScoreTable({ game }: { game: GameState }) {
@@ -169,6 +170,15 @@ export default function Board(props: BoardProps) {
             className="h-16 w-full rounded-2xl bg-gold text-xl font-bold text-felt-dark shadow-lg"
           >
             Nueva partida
+          </button>
+        )}
+        {finished && (
+          <button
+            type="button"
+            onClick={props.onShowHistory}
+            className="mt-3 h-12 w-full rounded-xl border border-gold/60 text-base font-semibold text-gold"
+          >
+            Ver historial
           </button>
         )}
         <button

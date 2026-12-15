@@ -15,11 +15,14 @@ import {
 
 interface SetupProps {
   onStart: (names: string[], secondsPerTurn: number) => void;
+  /** Finished games saved on this device. */
+  gamesPlayed: number;
+  onShowHistory: () => void;
 }
 
 const PRESETS = [20, 30, 45, 60, 90];
 
-export default function Setup({ onStart }: SetupProps) {
+export default function Setup({ onStart, gamesPlayed, onShowHistory }: SetupProps) {
   const [names, setNames] = useState<string[]>(['', '', '']);
   const [seconds, setSeconds] = useState(30);
 
@@ -143,6 +146,16 @@ export default function Setup({ onStart }: SetupProps) {
       >
         Empezar partida
       </button>
+
+      {gamesPlayed > 0 && (
+        <button
+          type="button"
+          onClick={onShowHistory}
+          className="mt-3 h-12 w-full rounded-xl border border-card/30 text-base font-semibold"
+        >
+          Historial · {gamesPlayed} {gamesPlayed === 1 ? 'partida' : 'partidas'}
+        </button>
+      )}
 
       <div className="mt-6 pb-4">
         <InstallHint />

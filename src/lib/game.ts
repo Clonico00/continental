@@ -137,6 +137,8 @@ export function leaders(sums: number[]): number[] {
 export type Phase = 'turns' | 'count' | 'board';
 
 export interface GameState {
+  /** Identifies the game in the history. Missing in games saved by older versions. */
+  id?: string;
   players: string[];
   secondsPerTurn: number;
   sound: boolean;
@@ -173,6 +175,7 @@ export function clampSeconds(value: number): number {
 
 export function newGame(names: string[], secondsPerTurn: number): GameState {
   return {
+    id: Date.now().toString(36),
     players: cleanNames(names),
     secondsPerTurn: clampSeconds(secondsPerTurn),
     sound: true,
