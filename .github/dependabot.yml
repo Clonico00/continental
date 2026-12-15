@@ -4,3 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Major jumps that break this app on purpose-built old-phone support:
+      # Next 16 and Tailwind 4 need newer iOS, TypeScript 7 breaks the @/ alias.
+      - dependency-name: next
+        update-types: ['version-update:semver-major']
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
