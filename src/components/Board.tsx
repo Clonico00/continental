@@ -30,7 +30,7 @@ function ScoreTable({ game }: { game: GameState }) {
       <table className="w-full border-collapse text-center text-sm">
         <thead>
           <tr className="text-card/70">
-            <th scope="col" className="px-3 py-3 text-left font-medium">
+            <th scope="col" className="sticky left-0 bg-felt-dark px-3 py-3 text-left font-medium">
               Ronda
             </th>
             {game.players.map((p, i) => (
@@ -49,7 +49,10 @@ function ScoreTable({ game }: { game: GameState }) {
             const entries = game.rounds[ri];
             return (
               <tr key={ri} className="border-t border-card/10">
-                <th scope="row" className="px-3 py-2 text-left font-normal text-card/70">
+                <th
+                  scope="row"
+                  className="sticky left-0 bg-felt-dark px-3 py-2 text-left font-normal text-card/70"
+                >
                   {r.number} <span className="text-xs text-card/40">· {r.cards}</span>
                 </th>
                 {game.players.map((_, pi) => {
@@ -71,7 +74,7 @@ function ScoreTable({ game }: { game: GameState }) {
         </tbody>
         <tfoot>
           <tr className="border-t-2 border-card/30 text-base font-bold">
-            <th scope="row" className="px-3 py-3 text-left">
+            <th scope="row" className="sticky left-0 bg-felt-dark px-3 py-3 text-left">
               Total
             </th>
             {sums.map((s, i) => (

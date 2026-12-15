@@ -27,6 +27,9 @@ interface TurnScreenProps {
 const RADIUS = 120;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
+/** Ring diameter: 280px at most, shrinking on narrow or short screens. */
+const RING_SIZE = 'min(280px, 72vw, 42vh)';
+
 export default function TurnScreen({
   game,
   onNext,
@@ -112,12 +115,13 @@ export default function TurnScreen({
       </div>
 
       <div
-        className={`relative mx-auto mt-6 h-[280px] w-[280px] ${expired ? 'timeup' : ''}`}
+        className={`relative mx-auto mt-6 ${expired ? 'timeup' : ''}`}
+        style={{ width: RING_SIZE, height: RING_SIZE }}
         role="timer"
         aria-live="off"
         aria-label={`Quedan ${shown} segundos`}
       >
-        <svg width="280" height="280" viewBox="0 0 280 280" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 280 280" aria-hidden="true">
           <circle cx="140" cy="140" r={RADIUS} fill="rgba(0,0,0,0.22)" />
           <circle
             cx="140"
@@ -143,8 +147,12 @@ export default function TurnScreen({
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span
-            className="text-7xl font-bold tabular-nums"
-            style={{ color: expired ? '#ef6a55' : warning ? '#f0a43a' : '#f6f1e4' }}
+            className="font-bold tabular-nums"
+            style={{
+              fontSize: 'calc(' + RING_SIZE + ' * 0.27)',
+              lineHeight: 1,
+              color: expired ? '#ef6a55' : warning ? '#f0a43a' : '#f6f1e4',
+            }}
           >
             {formatClock(shown)}
           </span>
