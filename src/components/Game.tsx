@@ -26,12 +26,14 @@ import {
   saveHistory,
   type HistoryEntry,
 } from '@/lib/history';
+import { addPaused, loadPaused, removePaused, savePaused, type PausedGame } from '@/lib/paused';
 import { registerServiceWorker } from '@/lib/register-sw';
 
 export default function Game() {
   const [game, setGame] = useState<GameState | null>(() => loadGame());
   const [showBoard, setShowBoard] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [paused, setPaused] = useState<PausedGame[]>(() => loadPaused());
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
 
   // Remember the game so closing the app never loses it.
@@ -61,6 +63,11 @@ export default function Game() {
     setGame(null);
   };
 
+  const updatePaused = (next: PausedGame[]) => {
+    savePaused(next);
+    setPaused(next);
+  };
+
   const openHistory = () => setShowHistory(true);
 
   let screen: ReactNode;
@@ -70,6 +77,14 @@ export default function Game() {
         onStart={(names, seconds) => setGame(newGame(names, seconds))}
         gamesPlayed={history.length}
         onShowHistory={openHistory}
+        paused={paused}
+        onResume={(id) => {
+          const p = paused.find((x) => x.id === id);
+          if (!p) return;
+          updatePaused(removePaused(paused, id));
+          setGame(p.game);
+        }}
+        onDiscardPaused={(id) => updatePaused(removePaused(paused, id))}
       />
     );
   } else if (game.phase === 'count') {
@@ -102,6 +117,10 @@ export default function Game() {
           onShowBoard={() => setShowBoard(true)}
           onToggleSound={() => setGame({ ...game, sound: !game.sound })}
           onNewGame={restart}
+          onSaveExit={() => {
+            updatePaused(addPaused(paused, game));
+            restart();
+          }}
         />
         {showBoard && <Board game={game} mode="overlay" onClose={() => setShowBoard(false)} />}
       </>

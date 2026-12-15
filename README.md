@@ -11,7 +11,8 @@ Guía de turnos con **temporizador** y **recuento automático de puntos** para j
 
 La partida se guarda sola: si cierras la app, la retomas donde estabas.
 
-5. **Historial:** al terminar la última ronda, la partida se guarda en el historial con jugadores, puntos y ganador, y se cuentan las victorias de cada uno. Vive solo en el dispositivo (`localStorage`, sin servidor ni base de datos): se pierde si se borran los datos del navegador, así que se puede **descargar** (JSON) o **compartir/copiar** como texto.
+5. **Pausa:** en la partida, `Nueva` → **Guardar y salir** deja la partida en pausa (hasta 10) y aparece en la pantalla de inicio para **Continuar** o borrar.
+6. **Historial:** al terminar la última ronda, la partida se guarda en el historial con jugadores, puntos y ganador, y se cuentan las victorias de cada uno. Vive solo en el dispositivo (`localStorage`, sin servidor ni base de datos): se pierde si se borran los datos del navegador, así que se puede **descargar** (JSON) o **compartir/copiar** como texto.
 
 ## Reglas que usa
 

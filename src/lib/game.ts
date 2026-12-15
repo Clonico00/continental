@@ -232,22 +232,28 @@ export function loadGame(): GameState | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const g = JSON.parse(raw) as Partial<GameState>;
-    const ok =
-      Array.isArray(g.players) &&
-      g.players.length >= MIN_PLAYERS &&
-      typeof g.secondsPerTurn === 'number' &&
-      typeof g.roundIndex === 'number' &&
-      g.roundIndex >= 0 &&
-      g.roundIndex < ROUNDS.length &&
-      typeof g.current === 'number' &&
-      Array.isArray(g.rounds) &&
-      g.rounds.length === ROUNDS.length &&
-      (g.phase === 'turns' || g.phase === 'count' || g.phase === 'board');
-    return ok ? (g as GameState) : null;
+    return parseGame(JSON.parse(raw));
   } catch {
     return null;
   }
+}
+
+/** Checks that stored data really is a game; null when it is not. */
+export function parseGame(value: unknown): GameState | null {
+  if (!value || typeof value !== 'object') return null;
+  const g = value as Partial<GameState>;
+  const ok =
+    Array.isArray(g.players) &&
+    g.players.length >= MIN_PLAYERS &&
+    typeof g.secondsPerTurn === 'number' &&
+    typeof g.roundIndex === 'number' &&
+    g.roundIndex >= 0 &&
+    g.roundIndex < ROUNDS.length &&
+    typeof g.current === 'number' &&
+    Array.isArray(g.rounds) &&
+    g.rounds.length === ROUNDS.length &&
+    (g.phase === 'turns' || g.phase === 'count' || g.phase === 'board');
+  return ok ? (g as GameState) : null;
 }
 
 export function saveGame(state: GameState | null): void {

@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import InstallHint from '@/components/InstallHint';
+import { describePaused, type PausedGame } from '@/lib/paused';
+import { formatDate } from '@/lib/history';
 import { unlockAudio } from '@/lib/feedback';
 import {
   MAX_PLAYERS,
@@ -18,11 +20,22 @@ interface SetupProps {
   /** Finished games saved on this device. */
   gamesPlayed: number;
   onShowHistory: () => void;
+  /** Games put on hold, newest first. */
+  paused: PausedGame[];
+  onResume: (id: string) => void;
+  onDiscardPaused: (id: string) => void;
 }
 
 const PRESETS = [20, 30, 45, 60, 90];
 
-export default function Setup({ onStart, gamesPlayed, onShowHistory }: SetupProps) {
+export default function Setup({
+  onStart,
+  gamesPlayed,
+  onShowHistory,
+  paused,
+  onResume,
+  onDiscardPaused,
+}: SetupProps) {
   const [names, setNames] = useState<string[]>(['', '', '']);
   const [seconds, setSeconds] = useState(30);
 
@@ -48,6 +61,42 @@ export default function Setup({ onStart, gamesPlayed, onShowHistory }: SetupProp
           Turnos con temporizador y puntos automáticos, para jugar con cartas de verdad.
         </p>
       </header>
+
+      {paused.length > 0 && (
+        <section className="mt-6" aria-labelledby="paused-title">
+          <h2
+            id="paused-title"
+            className="text-sm font-semibold uppercase tracking-wider text-gold"
+          >
+            Partidas en pausa
+          </h2>
+          <ul className="mt-3 grid grid-cols-1 gap-3">
+            {paused.map((p) => (
+              <li key={p.id} className="rounded-2xl bg-black/25 p-4">
+                <p className="break-words font-semibold">{describePaused(p)}</p>
+                <p className="mt-1 text-xs text-card/60">{formatDate(p.savedAt)}</p>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onResume(p.id)}
+                    className="h-11 rounded-xl bg-gold font-bold text-felt-dark"
+                  >
+                    Continuar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDiscardPaused(p.id)}
+                    aria-label={`Borrar partida en pausa: ${describePaused(p)}`}
+                    className="h-11 rounded-xl border border-card/30 text-sm text-card/80"
+                  >
+                    Borrar
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-8" aria-labelledby="players-title">
         <h2 id="players-title" className="text-sm font-semibold uppercase tracking-wider text-gold">

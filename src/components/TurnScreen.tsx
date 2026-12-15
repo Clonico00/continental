@@ -22,6 +22,8 @@ interface TurnScreenProps {
   onShowBoard: () => void;
   onToggleSound: () => void;
   onNewGame: () => void;
+  /** Put the game on hold to continue it later, then go back to the start. */
+  onSaveExit: () => void;
 }
 
 const RADIUS = 120;
@@ -37,6 +39,7 @@ export default function TurnScreen({
   onShowBoard,
   onToggleSound,
   onNewGame,
+  onSaveExit,
 }: TurnScreenProps) {
   const round = ROUNDS[game.roundIndex];
   const player = game.players[game.current];
@@ -213,9 +216,18 @@ export default function TurnScreen({
           className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-6"
         >
           <div className="w-full max-w-sm rounded-2xl bg-felt p-5 text-center">
-            <p className="text-lg font-semibold">¿Empezar una partida nueva?</p>
-            <p className="mt-2 text-sm text-card/70">Se perderán los puntos de esta partida.</p>
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <p className="text-lg font-semibold">¿Salir de la partida?</p>
+            <p className="mt-2 text-sm text-card/70">
+              Puedes dejarla en pausa y seguir más tarde, o descartarla y perder los puntos.
+            </p>
+            <button
+              type="button"
+              onClick={onSaveExit}
+              className="mt-5 h-12 w-full rounded-xl bg-gold font-bold text-felt-dark"
+            >
+              Guardar y salir
+            </button>
+            <div className="mt-3 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setConfirmNew(false)}
@@ -228,7 +240,7 @@ export default function TurnScreen({
                 onClick={onNewGame}
                 className="h-12 rounded-xl bg-danger font-semibold text-felt-dark"
               >
-                Sí, nueva
+                Descartar
               </button>
             </div>
           </div>
